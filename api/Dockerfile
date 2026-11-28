@@ -3,7 +3,7 @@ WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction
 
-FROM php:8.5-cli-alpine
+FROM php:8.6-cli-alpine
 WORKDIR /app
 RUN apk add --no-cache libpq \
     && apk add --no-cache --virtual .build-deps postgresql-dev \
